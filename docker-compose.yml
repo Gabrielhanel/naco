@@ -1,0 +1,58 @@
+name: naco
+
+services:
+  web:
+    build:
+      context: ./apps/web/nacos-web-app
+      # caminho relativo ao context
+      dockerfile: ../../../infra/docker/Dockerfile
+    ports:
+      - "127.0.0.1:5173:5173"
+    volumes:
+      - ./apps/web/nacos-web-app:/app
+      # mantém o node_modules do container, sem usar o do host
+      - /app/node_modules
+    restart: unless-stopped
+
+  db:
+    image: postgres:18
+    environment:
+      POSTGRES_USER: ${DB_USER:?defina DB_USER no .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?defina DB_PASSWORD no .env}
+      POSTGRES_DB: ${DB_NAME:?defina DB_NAME no .env}
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    healthcheck:
+      # verifica se o postgres está pronto para receber conexões
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      # tempo entre cada tentativa de verificação
+      interval: 5s
+      # tempo limite para o 'pg_isready' responder antes de ser considerado falha
+      timeout: 5s
+      # falhas consecutivas permitidas antes de definir o banco como "unhealthy"
+      retries: 5
+      # tempo para o banco criar os arquivos antes de começar a analisá-lo
+      start_period: 10s
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    command: redis-server --appendonly yes
+    ports:
+      - "127.0.0.1:6379:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+      start_period: 5s
+    restart: unless-stopped
+
+# persistência dos dados usando volumes
+volumes:
+  postgres_data:
+  redis_data:

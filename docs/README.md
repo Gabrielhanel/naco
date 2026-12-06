@@ -28,6 +28,10 @@ Este diretório reúne a documentação funcional, técnica e de planejamento do
 
 - [Relatório comparativo e auditoria](testing/04_RELATORIO_COMPARATIVO_E_AUDITORIA.md)
 
+## Operações
+
+- [Ambiente local](operations/ambiente-local.md)
+
 ## Contrato da API
 
 - O arquivo `api/openapi.yaml` ainda não foi criado; sua produção está planejada para a etapa de desenvolvimento, a partir das rotas, DTOs e convenções já consolidados em `architecture/02_MODELO_DADOS_E_API.md` e `requirements/NACO_DECISOES_COMPLEMENTARES_MVP.md`.

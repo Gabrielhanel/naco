@@ -145,6 +145,36 @@ Consulte o [Índice da documentação](docs/README.md) para acessar:
 
 A documentação é mantida separadamente do README principal para facilitar sua evolução sem sobrecarregar a apresentação do projeto.
 
+## Como executar localmente
+
+O ambiente local atual sobe a aplicação web, o PostgreSQL e o Redis. A API ainda não foi implementada.
+
+**Pré-requisito:** Docker com Docker Compose (no Windows, Docker Desktop).
+
+1. Na raiz do projeto, crie o arquivo `.env` a partir do exemplo (no PowerShell, apenas se ele ainda não existir ou estiver vazio):
+
+   ```powershell
+   Copy-Item .env.example .env
+   ```
+
+2. Preencha `DB_PASSWORD` no `.env`.
+
+3. Suba o ambiente:
+
+   ```powershell
+   docker compose up --build -V
+   ```
+
+4. Acesse a aplicação web em <http://localhost:5173>.
+
+Para parar os containers, mantendo os dados:
+
+```powershell
+docker compose down
+```
+
+Mais detalhes em [Ambiente local](docs/operations/ambiente-local.md).
+
 ## Estrutura do repositório
 
 - `apps/`: aplicações mobile, web e API.
