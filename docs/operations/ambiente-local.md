@@ -10,7 +10,7 @@ Todos os comandos abaixo são executados na raiz do projeto.
 |---|---|
 | `docker-compose.yml` | Define os serviços `web`, `db` e `redis`. |
 | `infra/docker/Dockerfile` | Imagem de desenvolvimento da aplicação web. Não serve para produção. |
-| `apps/web/nacos-web-app/.dockerignore` | O que fica fora do build da aplicação web. |
+| `apps/web/.dockerignore` | O que fica fora do build da aplicação web. |
 | `.env.example` | Modelo das variáveis de ambiente, sem segredos. |
 | `.env` | Valores locais. Não é versionado. |
 
