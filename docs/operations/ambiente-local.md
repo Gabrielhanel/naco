@@ -1,6 +1,6 @@
 # Ambiente local
 
-Detalhes do ambiente de desenvolvimento com Docker Compose. O passo a passo para subir está no [README principal](../../README.md#como-executar-localmente).
+Detalhes do ambiente de desenvolvimento. O Docker Compose sobe apenas a infraestrutura (PostgreSQL e Redis); a aplicação web roda direto na máquina com Node.js. O passo a passo para subir está no [README principal](../../README.md#como-executar-localmente).
 
 Todos os comandos abaixo são executados na raiz do projeto.
 
@@ -8,9 +8,7 @@ Todos os comandos abaixo são executados na raiz do projeto.
 
 | Arquivo | Função |
 |---|---|
-| `docker-compose.yml` | Define os serviços `web`, `db` e `redis`. |
-| `infra/docker/Dockerfile` | Imagem de desenvolvimento da aplicação web. Não serve para produção. |
-| `apps/web/.dockerignore` | O que fica fora do build da aplicação web. |
+| `docker-compose.yml` | Define os serviços `db` e `redis`. |
 | `.env.example` | Modelo das variáveis de ambiente, sem segredos. |
 | `.env` | Valores locais. Não é versionado. |
 
@@ -29,11 +27,10 @@ O PostgreSQL usa usuário, senha e nome do banco somente na primeira criação d
 
 | Serviço | Endereço no computador | Endereço entre containers |
 |---|---|---|
-| `web` | `http://localhost:5173` | `web:5173` |
 | `db` | `localhost:5432` (ou `DB_PORT`) | `db:5432` |
 | `redis` | `localhost:6379` | `redis:6379` |
 
-As portas são publicadas apenas em `127.0.0.1`, portanto não ficam acessíveis por outros dispositivos da rede.
+A aplicação web (`npm run dev` em `apps/web`) fica em `http://localhost:5173`, fora do Docker. As portas dos serviços são publicadas apenas em `127.0.0.1`, portanto não ficam acessíveis por outros dispositivos da rede.
 
 ## Comandos úteis
 
@@ -49,10 +46,18 @@ Acompanhar os logs:
 docker compose logs -f
 ```
 
-Depois de alterar o `package.json`, reconstruir e renovar o `node_modules` do container:
+Subir o banco e o cache em segundo plano:
 
 ```powershell
-docker compose up --build -V
+docker compose up -d
+```
+
+Iniciar a aplicação web:
+
+```powershell
+cd apps/web
+npm install
+npm run dev
 ```
 
 ## Apagar os dados
@@ -67,4 +72,3 @@ docker compose down -v
 
 - **`defina DB_... no .env`:** o `.env` não existe na raiz ou a variável está vazia.
 - **Porta do banco em uso:** altere `DB_PORT` no `.env`.
-- **Alterações no código não aparecem no navegador (Windows):** ative `server.watch.usePolling` no `vite.config.ts`.
