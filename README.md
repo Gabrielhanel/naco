@@ -147,9 +147,9 @@ A documentação é mantida separadamente do README principal para facilitar sua
 
 ## Como executar localmente
 
-O ambiente local atual sobe a aplicação web, o PostgreSQL e o Redis. A API ainda não foi implementada.
+O ambiente local usa Docker Compose apenas para a infraestrutura (PostgreSQL e Redis). A aplicação web roda direto na máquina, com Node.js. A API ainda não foi implementada; quando existir, também rodará direto na máquina.
 
-**Pré-requisito:** Docker com Docker Compose (no Windows, Docker Desktop).
+**Pré-requisitos:** Docker com Docker Compose (no Windows, Docker Desktop) e Node.js 26 LTS.
 
 1. Na raiz do projeto, crie o arquivo `.env` a partir do exemplo (no PowerShell, apenas se ele ainda não existir ou estiver vazio):
 
@@ -159,15 +159,23 @@ O ambiente local atual sobe a aplicação web, o PostgreSQL e o Redis. A API ain
 
 2. Preencha `DB_PASSWORD` no `.env`.
 
-3. Suba o ambiente:
+3. Suba o banco e o cache:
 
    ```powershell
-   docker compose up --build -V
+   docker compose up -d
    ```
 
-4. Acesse a aplicação web em <http://localhost:5173>.
+4. Em outro terminal, instale as dependências e inicie a aplicação web:
 
-Para parar os containers, mantendo os dados:
+   ```powershell
+   cd apps/web
+   npm install
+   npm run dev
+   ```
+
+5. Acesse a aplicação web em <http://localhost:5173>.
+
+Para parar o banco e o cache, mantendo os dados:
 
 ```powershell
 docker compose down
